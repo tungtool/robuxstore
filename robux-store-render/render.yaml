@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: robux-store
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm install && npx prisma generate && npm run build
+    startCommand: npm run start:render
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false
+      - key: NEXT_PUBLIC_SITE_URL
+        sync: false
+      - key: SHOULDCARE_BASE_URL
+        value: https://shopshouldcare.com/api/v1
+      - key: SHOULDCARE_API_KEY
+        sync: false
+      - key: SHOULDCARE_WEBHOOK_SECRET
+        sync: false
+      - key: SHOULDCARE_WEBHOOK_ENABLED
+        value: "false"
+      - key: ROBUX_SALES_ENABLED
+        value: "false"
